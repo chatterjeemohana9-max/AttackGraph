@@ -1,0 +1,53 @@
+{
+  "name": "Fictional College Network",
+  "description": "Synthetic network for defensive security education.",
+  "nodes": [
+    {
+      "id": "external",
+      "label": "External Network",
+      "type": "external",
+      "criticality": 1,
+      "is_entry_point": true
+    },
+    {
+      "id": "college-portal",
+      "label": "College Portal",
+      "type": "service",
+      "criticality": 3,
+      "weaknesses": [
+        {
+          "name": "Outdated software",
+          "severity": 4,
+          "description": "Hypothetical delayed software updates.",
+          "mitigation": "Apply security updates regularly."
+        }
+      ]
+    },
+    {
+      "id": "student-db",
+      "label": "Student Records Database",
+      "type": "asset",
+      "criticality": 5,
+      "weaknesses": [
+        {
+          "name": "Excessive permissions",
+          "severity": 3,
+          "description": "Hypothetical overly broad access.",
+          "mitigation": "Enforce least privilege."
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "external",
+      "target": "college-portal",
+      "relationship": "connects to"
+    },
+    {
+      "source": "college-portal",
+      "target": "student-db",
+      "relationship": "accesses"
+    }
+  ]
+}
