@@ -1,4 +1,4 @@
-
+﻿
 import type { NetworkResponse } from "../types/network";
 import type {
   AnalysisRequest,
@@ -7,7 +7,7 @@ import type {
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  "http://127.0.0.1:8000"
+  (import.meta.env.PROD ? "" : "http://127.0.0.1:8000")
 ).replace(/\/+$/, "");
 
 export interface HealthResponse {
